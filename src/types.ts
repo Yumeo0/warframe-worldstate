@@ -44,9 +44,9 @@ export interface ParsedTraderItem {
 }
 
 export interface ParsedVoidTrader {
-  character: string;
-  location: string;
-  locationKey: string;
+  character: string | null;
+  location: string | null;
+  locationKey: string | null;
   active: boolean;
   activation: Date | null;
   expiry: Date | null;

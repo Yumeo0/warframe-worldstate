@@ -144,15 +144,23 @@ function parseCetusCycle(source: unknown): ParsedCetusCycle {
 }
 
 function parseDuviriChoices(source: unknown): ParsedDuviriChoice[] {
-  return asArray(source).map((entry, index) => {
+  const parsedChoices: ParsedDuviriChoice[] = [];
+
+  for (const entry of asArray(source)) {
     const record = asRecord(entry);
-    return {
-      category: asString(pick(record, ["category", "Category"]), `Category-${index + 1}`),
-      choices: asArray<string>(pick(record, ["choices", "Choices"]))
-        .map((choice) => asString(choice))
-        .filter(Boolean),
-    };
-  });
+    const category = asString(pick(record, ["category", "Category"]), "").trim();
+    if (!category) {
+      continue;
+    }
+
+    const choices = asArray<string>(pick(record, ["choices", "Choices"]))
+      .map((choice) => asString(choice, "").trim())
+      .filter((choice) => choice.length > 0);
+
+    parsedChoices.push({ category, choices });
+  }
+
+  return parsedChoices;
 }
 
 function parseFissures(source: unknown): ParsedFissure[] {
@@ -283,7 +291,7 @@ function parseWorldstateObject(input: unknown): ParsedWorldstate {
     });
 
   const voidTrader =
-    voidTraders.find((trader) => trader.character.toLowerCase().includes("baro")) ??
+    voidTraders.find((trader) => trader.character?.toLowerCase().includes("baro")) ??
     voidTraders[0] ??
     null;
 
