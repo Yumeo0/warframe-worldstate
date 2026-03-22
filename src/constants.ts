@@ -397,6 +397,7 @@ export const NODE_LABELS: Record<string, string> = {
   SolNode410: "Aten, Void",
   SolNode411: "Marduk, Void",
   SolNode412: "Mithra, Void",
+  SolNode450: "Tyana Pass, Mars",
   SolNode701: "Jordas Golem Assassinate",
   SolNode705: "Mutalist Alad V Assassinate",
   SolNode706: "Horend, Deimos",
