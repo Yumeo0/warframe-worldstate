@@ -374,6 +374,7 @@ export const NODE_LABELS: Record<string, string> = {
   SolNode230: "Everview Arc, Zariman",
   SolNode231: "Halako Perimeter, Zariman",
   SolNode232: "Tuvul Commons, Zariman",
+  SolNode233: "Oro Works, Zariman",
   SolNode300: "Plato, Lua",
   SolNode301: "Grimaldi, Lua",
   SolNode302: "Tycho, Lua",
