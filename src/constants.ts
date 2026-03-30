@@ -413,6 +413,7 @@ export const NODE_LABELS: Record<string, string> = {
   SolNode716: "Nex, Albrecht's Laboratories",
   SolNode717: "Persto, Albrecht's Laboratories",
   SolNode718: "Cambire, Albrecht's Laboratories",
+  SolNode719: "Munio, Deimos",
   SolNode740: "The Ropalolyst, Jupiter",
   SolNode741: "Koro, Kuva Fortress",
   SolNode742: "Nabuk, Kuva Fortress",
